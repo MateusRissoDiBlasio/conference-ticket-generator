@@ -38,7 +38,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Solution URL: [https://www.frontendmentor.io/solutions/conference-ticket-generator-solution-XwTCkPUTGC](https://www.frontendmentor.io/solutions/conference-ticket-generator-solution-XwTCkPUTGC)
 - Live Site URL: [https://mateusrissodiblasio.github.io/conference-ticket-generator](https://mateusrissodiblasio.github.io/conference-ticket-generator)
 
 ## My process
@@ -61,5 +61,5 @@ Learning how to create Forms that can be easily understood by users, and develop
 
 ## Author
 
-- Website - [Mateus Risso Di Blasio](https://github.com/MateusRissoDiBlasio)
+- GitHub - [Mateus Risso Di Blasio](https://github.com/MateusRissoDiBlasio)
 - Frontend Mentor - [@MateusRissoDiBlasio](https://www.frontendmentor.io/profile/MateusRissoDiBlasio)
