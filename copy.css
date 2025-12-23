@@ -1,0 +1,44 @@
+.ticket{
+                width: 420px;
+                padding: 0 18;
+                transform: translate(calc((100vw - 420px)/2), 0);
+                background-image: url("./assets/images/pattern-ticket.svg");
+                /* padding: 18px; */
+                .event-details{
+                    width: 340px;
+                    margin-bottom: 50px;
+                    div{
+                        width: 300px;
+                        h2{
+                            width: 192px;
+                        }
+                        p{
+                            width: 192px;
+                            padding: 0;
+                            text-align: left;
+                        }
+                    }
+                }
+                .user-details{
+                    width: 340px;
+                    div{
+                        width: 280px;
+                        h2{
+                            width: 192px;
+                        }
+                        .githubUsername{
+                            width: 192px;
+                            p{
+                                width: 192px;
+                                padding: 0;
+                                text-align: left;
+                            }
+                        }
+                    }
+                }
+                #ticket-number{
+                    padding: 0;
+                    width: 120px;
+                    transform: translate(200px, -85px) rotate(90deg);
+                }
+            }

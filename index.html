@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Conference ticket generator</title>
+
+
+</head>
+<body>
+  <main>
+    <img id="logo" src="./assets/images/logo-full.svg" alt="logo">
+    <form id="form">
+
+      <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+
+      <p>Secure your spot at next year's biggest coding conference.</p>
+
+      <label for="file-input" id="file-input-label">Upload Avatar</label>
+      <div class="input-file" tabindex="0" id="inputFile" >
+        <div id="imageContainer">
+          <img id="imageInput" src="./assets/images/icon-upload.svg" alt="avatar">
+        </div>
+        
+        <input name="avatar" id="file-input" type="file" accept="image/png, image/jpeg, image/jpg">
+        <p id="file-inputMessage">Drag and drop or click to upload</p>
+      </div>
+            
+      <div id="hint" >
+        <img id="hintLogo" src="./assets/images/icon-info.svg" alt="hintLogo"> <span id="file-inputHint">Upload your photo (JPG or PNG, max size: 500KB).</span>
+      </div>
+      <label for="fullName">Full Name</label>
+      <input id="fullName" type="text" name="fullName" maxlength="25">
+      <div id="nameHint" >
+        <img id="hintNameLogo" src="./assets/images/icon-info.svg" alt="hintNameLogo"> <span id="name-inputHint">Please enter a valid name.</span>
+      </div>
+
+      <div class="errorMsg" id="nameLenghtErrorMessageContainer">
+        <img id="nameLenghtErrorMessageLogo" src="./assets/images/icon-info.svg" alt="nameLenghtErrorMessageLogo">
+        <span id="nameLenghtErrorMessage"></span>
+      </div>
+
+      <label for="email" >Email Address</label>
+      <input id="email" type="text" placeholder="example@email.com"  maxlength="35">
+      <div id="emailHint" >
+        <img id="hintEmailLogo" src="./assets/images/icon-info.svg" alt="hintEmailLogo"> <span id="email-inputHint">Please enter a valid email address.</span>
+      </div>
+
+      <div class="errorMsg" id="emailLenghtErrorMessageContainer" >
+        <img id="emailLenghtErrorMessageLogo" src="./assets/images/icon-info.svg" alt="emailLenghtErrorMessage">
+        <span id="emailLenghtErrorMessage"></span>
+      </div>
+      
+
+      <label for="githubUsername">GitHub Username</label>
+      <input id="githubUsername" type="text" placeholder="@yourusername" maxlength="35">
+      <div id="gitUserHint" >
+        <img id="hintGitUserLogo" src="./assets/images/icon-info.svg" alt="hintGitUserLogo">
+        <span id="gitUser-inputHint">Please enter a valid GitHub username.</span>
+      </div>
+      <div class="errorMsg" id="gitHubUserLenghtErrorMessageContainer">
+        <img id="gitHubUserLenghtErrorMessageLogo" src="./assets/images/icon-info.svg" alt="gitHubUserLenghtErrorMessageLogo">
+        <span id="gitHubUserLenghtErrorMessage"></span>
+      </div>
+
+      <button id="submittButton">Generate My Ticket</button>
+    </form>
+
+    <section id="ticket">
+
+      <h1>Congrats, <span id="name"></span>! Your ticket is ready.</h1>
+      <p>We've emailed your ticket to <span id="userEmail"></span> and will send updates in the run up to the event.</p>
+
+      <div class="ticket">
+        <div class="event-details">
+          <img src="./assets/images/logo-mark.svg" alt="logo-mark">
+          <div>
+            <h2>Coding Conf</h2>
+            <p>Jan 31, 2025 / Austin, TX</p>
+          </div>
+        </div>
+        <div  class="user-details">
+          <img id="ticketUserImage" src="./assets/images/image-avatar.jpg" alt="user-avatar">
+          <div>
+            <h2 id="ticketUserName"></h2>
+            <div class="githubUsername">
+              <img src="./assets/images/icon-github.svg" alt="github-icon">
+              <p id="ticketGithubUserName"></p>
+            </div>
+          </div>
+        </div>
+        <p id="ticket-number"></p>
+      </div>
+
+
+    </section>
+    
+  </main>
+  
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+    Coded by <a href="#">Mateus Risso Di Blasio</a>.
+  </footer>
+  <script type="module" src="index.js"></script>
+</body>
+</html>

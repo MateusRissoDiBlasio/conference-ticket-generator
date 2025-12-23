@@ -1,0 +1,736 @@
+*{
+    margin: 0;
+}
+body{
+    background-image: url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg"), url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-top.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/background-mobile.png") ;
+    background-position: top -32px left -22px, bottom left, top 548px right -45px, top -8px right, top right -3px, top right -3px, center center;
+    background-size: 110px 110px, 300px 300px, 105px 105px, 115px 115px, 980px, 980px, cover ;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inconsolata", monospace;
+    color: hsl(0, 0%, 100%);
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    padding: 33px 16.5px 110px 16.5px;
+    #logo{
+        width: 165px;
+        align-self: center;
+        margin-bottom: 26px;
+    }
+    p{
+        display: flex;
+        align-self: center;
+        gap: 14px;
+        font-family: "Inconsolata", monospace;
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 28px;
+        img{
+            width: 24px;
+        }
+    }
+    form{
+        width: 342px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        h1{
+            font-size: 28px;
+            margin: 16px 0;
+            line-height: 32px;
+        }
+        p{
+            font-size: 19px;
+            font-weight: 400;
+            color: hsl(252, 6%, 83%);
+            margin-top: 5px;
+            margin-bottom: 40px;
+            line-height: 24px;
+        }
+        label{
+            align-self: flex-start;
+            margin-bottom: 13px;
+            font-size: 20px;
+        }
+        label:first-of-type{
+            margin-bottom: 14px;
+        }
+        span{
+            display: flex;
+            align-items: center;
+            font-size: 11.5px;
+            color: hsl(252, 6%, 83%);
+        }
+
+        #hint{
+            width: 342px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        #emailHint, #nameHint, #gitUserHint{
+            visibility: hidden;
+            width: 342px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+        
+        input{
+            width: 310px;
+            height: 52px;
+            padding: 0 15px;
+            border-radius: 10px;
+            background-color: hsl(0, 0%, 100%, 0.1);
+            border: 1px solid hsl(0, 0%, 100%, 0.5);
+            backdrop-filter: blur(2px);
+            margin-bottom: 8px;
+            font-family: "Inconsolata", monospace;
+            color: hsl(0, 0%, 100%);
+            font-size: 18px;
+            font-weight: 300;
+        }
+        input:last-of-type{
+            margin-bottom: 0px;
+        }
+
+        #nameLenghtErrorMessageContainer,
+        #emailLenghtErrorMessageContainer,
+        #gitHubUserLenghtErrorMessageContainer{
+            display: none;
+            transform: translate(0, -10px);
+        }
+
+        .errorMsg{
+            display: flex;
+            flex-direction: row;
+            width: 340px;
+            height: 0;
+            align-items: center;
+            gap: 5px;
+            img{ 
+                width: 16px;
+                height: 16px;
+                filter: invert(62%) sepia(18%) saturate(5934%) hue-rotate(322deg) brightness(101%) contrast(92%);
+            };
+            span{
+                color: hsl(7, 88%, 67%);
+                text-align: left;
+            }
+
+        }
+
+        #nameLenghtErrorMessageContainer,
+        #emailLenghtErrorMessageContainer,
+        #gitHubUserLenghtErrorMessageContainer{
+            height: 15px;
+            transform: translate(0, -10px);
+        }
+
+        /* input:nth-of-type(2), input:nth-of-type(1){
+            margin-bottom: 8px;
+        } */
+
+        input:hover{
+            cursor: pointer;
+            background-color: hsl(0, 0%, 100%, 0.2);
+        }
+        
+        input::placeholder{
+            color: hsl(252, 6%, 83%);
+            font-weight: 300;
+        }
+        input:focus{
+            outline-offset: 3px;
+            outline: 2px solid hsl(245, 15%, 58%);
+        }
+        
+        .input-file{
+            width: 342px ;
+            height: 86px;
+            align-content: center;
+            justify-items: center;
+            margin-bottom: 8px;
+            padding: 19px 0 21px 0;
+            border-radius: 10px;
+            background-color: hsl(0, 0%, 100%, 0.1);
+            /* border: 1px dashed hsl(0, 0%, 100%, 0.5); */
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='11' ry='11' stroke='white' stroke-width='1' stroke-dasharray='5%2c 8' stroke-dashoffset='14' stroke-linecap='round'/%3e%3c/svg%3e");
+            border-radius: 10px;
+            backdrop-filter: blur(2px);
+            gap: 10px;
+            &:focus{ 
+                outline-offset: 2.5px;
+                outline: 2.5px solid hsl(245, 15%, 58%);
+            }
+            img{
+                padding: 9px;
+                width: 60px;
+            }
+            button{
+                position: relative;
+                background-color: hsl(0, 0%, 100%, 0.1);
+                color: hsl(252, 6%, 83%);
+                font-family: "Inconsolata", monospace;
+                font-size: 12px;
+                border: none;
+                font-weight: 300;
+                padding: 5px 8px;
+                border-radius: 4px;
+                margin: 0 4px;
+            }
+            button:hover{
+                cursor: pointer;
+            }
+            
+            #imageContainer{
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                overflow-y: hidden;
+                overflow-x: hidden;
+                background-color: hsl(0, 0%, 100%, 0.1);
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                border: 1px solid hsl(0, 0%, 100%, 0.1);
+                margin-bottom: 15px;
+            }
+            .selected-image{
+                padding: 0;  
+                width: 48px;
+                height: 48px; 
+            }
+
+            p{
+                font-size: 18px;
+                font-weight: 400;
+                color: hsl(252, 6%, 83%);
+                justify-self: center;
+            }
+        }
+
+        .input-file:hover{
+            cursor: pointer;
+            background-color: hsl(0, 0%, 100%, 0.2);
+        }        
+        .dragOver {
+            background: hsl(7, 88%, 67%);
+        }
+
+        #file-input{
+            display: none;
+        }  
+
+        #submittButton{
+            width: 342px;
+            height: 54px;
+            border-radius: 10px;
+            background-color: hsl(7, 88%, 67%);
+            border: none;
+            font-family: "Inconsolata", monospace;
+            font-size: 20px;
+            font-weight: 800;
+            color: hsl(248, 70%, 10%);
+        }
+        #submittButton:hover{
+            cursor: pointer;
+            background-color: hsl(7, 71%, 60%);
+        }
+
+        #submittButton:focus{            
+            border: 3px solid black;
+            outline: 1.5px solid hsl(252, 6%, 83%);
+        }
+
+    }
+
+    section{
+        width: 342px;
+        padding: 15px 0;
+        h1{
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 22px;
+            line-height: 33px;
+            
+        }
+        #name{
+            background-image: linear-gradient( to right, hsl(7, 86%, 67%), hsl(0, 0%, 100%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        #userEmail{
+            color: hsl(7, 86%, 67%);
+        }
+
+        p{
+            display: block;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 400;
+            color:  hsl(252, 6%, 83%);
+            line-height: 23px;
+        }
+        .ticket{
+            background-image: url("./assets/images/pattern-ticket.svg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            margin-top: 72px;
+            margin-bottom: 155px;
+            .event-details{
+                display: flex;
+                flex-direction: row;
+                gap: 12px;
+                img{
+                    align-self: start;
+                    width: 28px;
+                }
+                div{
+                    h2{
+                        font-size: 22px;
+                        font-weight: 500;
+                        margin-bottom: 6px;
+                    }
+                    p{
+                        font-size: 14px;
+                        font-weight: 300;
+                        font-family: "Inconsolata", monospace;
+                        color:  hsl(252, 6%, 83%);
+                    }
+                }
+            }
+            .user-details{
+                display: flex;
+                flex-direction: row;
+                gap: 12px;
+                img{
+                    width: 45px;
+                    height: 45px;
+                    border-radius: 6px;
+                }
+                div{
+                    h2{
+                        font-size: 20px;
+                        font-weight: 300;
+                        margin-bottom: 5px;
+                    }
+                    .githubUsername{
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        img{
+                        width: 16px;
+                        height: 16px;
+                        }
+                        p{
+                            font-size: 14px;
+                            font-weight: 300;
+                            margin-bottom: 0;
+                            
+                            img{
+                                align-self: center;
+                            }
+                        }
+                    }
+                }
+            }
+            #ticket-number{
+                height: 0;
+                position: relative;
+                transform: translate(155px, -65px) rotate(90deg);
+                font-size: 20px;
+                color: hsl(245, 15%, 58%);
+                font-weight: 500;
+                
+            }
+        }
+    }
+}
+
+
+.attribution { 
+    font-size: 11px; 
+    text-align: center; 
+    margin-top: 20px;
+    margin-bottom: 20px;
+    
+    a { 
+        color: hsl(7, 86%, 67%);
+    }
+}
+
+@media (min-width: 768px){
+    
+    body{
+        background-image: url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg"), url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-top.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/background-tablet.png") ;
+        background-position: top -32px left -22px, bottom left, top 548px right -45px, top 20px right, top right 0px, top right 0px, center center;
+        background-size: 150px 150px, 300px 300px, 150px 150px, 200px 200px, 990px, 990px, cover ;
+    }
+
+    main{ 
+        padding: 33px 0px 110px 0px;
+        form{
+            width: 600px;
+            h1{
+                font-size: 40px;
+                width: 600px;
+                line-height: 45px;
+            }
+            label{
+                align-self: center;
+                width: 432px;
+                text-align: left;
+            }
+            #hint{
+                width: 432px;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                margin-top: 5px;
+                margin-bottom: 25px;
+            }
+
+            #emailHint, #nameHint, #gitUserHint{
+                visibility: hidden;
+                width: 432px;
+            }
+            
+            input{
+                width: 400px;
+            }
+           
+            .input-file{
+                width: 432px;
+                
+                
+            }
+
+            .errorMsg{
+                width: 432px;
+            }
+
+            #submittButton{
+                width: 432px;
+            }
+        }
+
+        section{ 
+            width: 100vw;           
+            h1{
+                font-size: 40px;
+                width: 80vw;
+                padding: 0 10vw;
+                line-height: 45px;
+                
+            }
+            p{
+                width: 50vw;
+                padding: 0 25vw;
+                
+            }
+            .ticket{
+                width: 420px;
+                padding: 0 18;
+                transform: translate(calc((100vw - 420px)/2), 0);
+                background-image: url("./assets/images/pattern-ticket.svg");
+                /* padding: 18px; */
+                .event-details{
+                    width: 340px;
+                    margin-bottom: 50px;
+                    div{
+                        width: 300px;
+                        h2{
+                            width: 250px;
+                        }
+                        p{
+                            width: 250px;
+                            padding: 0;
+                            text-align: left;
+                        }
+                    }
+                }
+                .user-details{
+                    width: 340px;
+                    div{
+                        width: 280px;
+                        h2{
+                            width: 250px;
+                        }
+                        .githubUsername{
+                            width: 250px;
+                            p{
+                                width: 220px;
+                                padding: 0;
+                                text-align: left;
+                            }
+                        }
+                    }
+                }
+                #ticket-number{
+                    padding: 0;
+                    width: 120px;
+                    transform: translate(200px, -85px) rotate(90deg);
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px){
+
+    body{
+    background-position: top -70px left 47px, 
+    bottom -94px left, 
+    top 536px right 152px, 
+    top -60px right, 
+    top right -45px, 
+    top right -45px, 
+    center -400px;
+    background-size: 180px 180px, 
+    600px 600px, 
+    180px 180px, 
+    400px 400px, 
+    100vw, 
+    100vw, 
+    cover ;
+    }
+
+
+}
+
+@media (min-width: 1440px){
+
+    body{
+    background-image: url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-bottom-desktop.svg"), url("./assets/images/pattern-circle.svg"), url("./assets/images/pattern-squiggly-line-top.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/pattern-lines.svg"), url("./assets/images/background-desktop.png") ;
+    background-position: top -80px left 47px, bottom -174px left, top 610px right 260px, top -40px right, top right -50px, top right -50px, center center;
+    background-size: 210px 210px, 800px 800px, 210px 210px, 450px 450px, 1620px, 1620px, cover ;
+    }
+
+    main{
+        padding: 47px 0px 30px 0px;
+        #logo{
+            width: 230px;
+            margin-bottom: 46px;
+        }
+        form{
+            width: 1200px;
+            h1{
+                font-size: 66px;
+                width: 950px;
+                line-height: 70px;
+                margin: 24px 0 26px 0;
+            }
+            label{
+                align-self: center;
+                width: 512px;
+                text-align: left;
+                font-size: 22px;
+                margin-bottom: 14px;
+            }
+            label:first-of-type{
+                margin-bottom: 14px;
+            }
+            p{
+                font-size: 26px;
+                margin-bottom: 56px;
+            }
+            #hint{
+                width: 512px;
+                margin-bottom: 28px;         
+            }
+            #hintLogo{
+                width: 18px;
+            }
+
+            #file-inputHint{
+                font-size: 13px;
+                font-weight: 300;
+            }
+
+            #emailHint, #nameHint{
+                visibility: hidden;
+                width: 512px;
+                margin-bottom: 13px;
+            }
+             #gitUserHint{
+                visibility: hidden;
+                width: 512px;
+                margin-bottom: 11px;
+             }
+            
+            
+            input{
+                width: 480px;
+                height: 58px;
+                /* margin-bottom: 0px; */
+            }
+            
+            .input-file{
+                width: 512px;
+                height: 100px;
+                padding: 21px 0 19px 0;
+                margin-bottom: 9px;
+                img{
+                    width: 35px;
+                }
+                #imageContainer{
+                    width: 55px;
+                    height: 53px;
+                    margin-bottom: 19px;
+                }
+                .selected-image{
+                    padding: 0;  
+                    width: 53px;
+                    height: 53px; 
+                }
+                p{
+                    font-size: 20px;
+                    font-weight: 300;
+                }
+                button{
+                    position: relative;
+                    background-color: hsl(0, 0%, 100%, 0.1);
+                    color: hsl(252, 6%, 83%);
+                    font-family: "Inconsolata", monospace;
+                    font-size: 13px;
+                    border: none;
+                    font-weight: 300;
+                    padding: 5px 8px;
+                    border-radius: 4px;
+                    margin: 0 5px;
+                }
+            }
+            .errorMsg{
+                width: 512px;
+            }
+
+            #submittButton{
+                width: 510px;
+                height: 60px;
+                font-size: 22px;
+            }
+        }
+
+        section{
+
+            padding: 25px 0;
+            h1{
+                width: 60vw;
+                padding: 0 20vw;
+                font-size: 60px;
+                line-height: 65px;
+                margin-bottom: 34px;
+            }
+            p{
+                width: 35vw;
+                padding: 0 32.5vw;
+                font-size: 24px;
+                line-height: 29px;
+                margin-bottom: 110px;
+            }
+            .ticket{
+                width: 550px;
+                padding: 30px 25px;
+                transform: translate(calc((100vw - 600px)/2));
+                background-image: url("./assets/images/pattern-ticket.svg");
+                background-size: contain;
+                margin-bottom: 204px;
+                
+                .event-details{
+                    width: 450px;
+                    margin-bottom: 41px;
+                    gap: 20px;
+                    img{
+                        align-self: start;
+                        width: 40px;
+                    }
+                    div{
+                        width: 390px;
+                        transform: translate(0,-4px);
+                        h2{
+                            width: 300px;
+                            text-align: start;
+                            font-size: 38px;
+                            font-weight: 600;
+                            margin-bottom: 12px;
+                        }
+                        p{
+                            width: 300px;
+                            text-align: left;
+                            padding: 0;
+                            font-size: 18px;
+                            margin-bottom: 24px;
+                        }
+                    }
+                }
+                .user-details{
+                    width: 450px;
+                    img{
+                        width: 80px;
+                        height: 80px;
+                        border-radius: 10px;
+                    }
+                    div{
+                        width: 350px;
+                        align-content: center;
+                        transform: translate(0, 3px);
+                        h2{
+                            width: 320px;
+                            font-size: 28px;
+                            font-weight: 400;
+                            margin-bottom: 6px;
+                        }
+                        .githubUsername{
+                            width: 300px;
+                            gap: 10px;
+                            img{
+                                width: 23px;
+                                height: 23px;
+                            }
+                            p{
+                                width: 260px;
+                                padding: 0;
+                                font-size: 18.5px;
+                                font-weight: 400;
+                            }
+                        }
+                    }
+                }
+                #ticket-number{
+                    padding: 0;
+                    width: 200px;
+                    font-size: 28px;
+                    height: 0px;
+                    transform: translate(260px, -110px) rotate(90deg);
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1600px){
+    body{
+    background-position: top -80px left 47px, bottom -134px left, top 536px right 292px, top -60px right, top left -700px, top right 0px, center center;
+    background-size: 210px 210px, 800px 800px, 210px 210px, 450px 450px, 70vw, 70vw, cover ;
+    }
+}
